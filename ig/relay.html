@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>relay</title><body>cargando…<script>
 (async()=>{const f=new URLSearchParams(location.search).get('f');if(!/^[a-z0-9-]+\.mp4$/.test(f||''))return;
 const b=await (await fetch('/ig/'+f)).blob();document.body.textContent='listo '+b.size;
-if(window.opener){window.opener.postMessage({okani:f,blob:b},'*');}})();
+const t=window.opener||(window.parent!==window?window.parent:null);if(t){t.postMessage({okani:f,blob:b},'*');}})();
 </script>
