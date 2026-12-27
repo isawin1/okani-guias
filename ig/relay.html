@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>cargando…<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');if(!/^[a-z0-9-]+\.mp4$/.test(f||''))return;
+const b=await (await fetch('/ig/'+f)).blob();document.body.textContent='listo '+b.size;
+if(window.opener){window.opener.postMessage({okani:f,blob:b},'*');}})();
+</script>
